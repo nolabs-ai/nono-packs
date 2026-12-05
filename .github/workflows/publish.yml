@@ -10,8 +10,8 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e11487 # v4
-      - uses: nolabs-ai/agent-sign@38b94e4e # main
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # 34e11487 on 2026-12-05, TODO: use a release instead # v4
+      - uses: nolabs-ai/agent-sign@38b94e4e4d2c1b33ad5b8e7c4946e2e77fce7d0a # 38b94e4e on 2026-12-05, TODO: use a release instead # main
         with:
           publish: "true"
           package-name: claude-autoresearch
