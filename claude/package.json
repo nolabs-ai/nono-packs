@@ -36,10 +36,6 @@
     },
     {
       "type": "plugin",
-      "path": "bin/nono-hook-bash.sh"
-    },
-    {
-      "type": "plugin",
       "path": "bin/ensure-dirs.sh"
     },
     {
@@ -91,11 +87,6 @@
       "type": "write_file",
       "source": "bin/nono-hook.sh",
       "dest": "$HOME/.claude/plugins/marketplaces/$NS/plugins/nono/bin/nono-hook.sh"
-    },
-    {
-      "type": "write_file",
-      "source": "bin/nono-hook-bash.sh",
-      "dest": "$HOME/.claude/plugins/marketplaces/$NS/plugins/nono/bin/nono-hook-bash.sh"
     },
     {
       "type": "write_file",

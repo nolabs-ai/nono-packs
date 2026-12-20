@@ -26,8 +26,8 @@ The pack provides:
 
 - a Claude plugin manifest in `.claude-plugin/plugin.json`
 - hook registrations in `hooks/hooks.json`
-- a `PostToolUseFailure` hook that explains hard sandbox denials
-- a `PostToolUse` Bash hook that detects permission failures in shell output
+- a `PostToolUseFailure` and `PostToolUse` (Bash) hook that explains sandbox denials
+  after `nono why` confirms them
 - a `nono-sandbox` skill that teaches the correct diagnostic flow
 
 ## Behavior
@@ -74,7 +74,6 @@ The pack currently ships:
 - `skills/nono-sandbox/SKILL.md`
 - `hooks/hooks.json`
 - `bin/nono-hook.sh`
-- `bin/nono-hook-bash.sh`
 - `bin/ensure-dirs.sh`
 
 These artifacts are declared in [`package.json`](./package.json).
