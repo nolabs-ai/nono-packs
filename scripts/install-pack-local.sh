@@ -88,6 +88,7 @@ done < <(jq -r '.artifacts[] | select(.type == "profile") | .path' "$PACK_DIR/pa
 
 echo "Installing $NAMESPACE/$DEV_PACK_NAME@$VERSION → $DEST"
 
+rm -rf "$DEST"
 mkdir -p "$DEST"
 
 # nono resolves <namespace>/<name> only when the manifest `name` and a profile's
