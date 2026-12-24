@@ -40,7 +40,8 @@ DEST="$PACKAGES_DIR/$NAMESPACE/$DEV_PACK_NAME"
 LOCKFILE="$PACKAGES_DIR/lockfile.json"
 
 # Copy each artifact to its correct location in the store.
-# Profiles are installed as profiles/<install_as>.json.
+# Profiles are installed as profiles/<install_as>.json, where the pack's public
+# profile (the one named after the pack) gets the -dev suffix too.
 # Plugins keep their source path relative to the pack dir.
 sha256_for() {
     if command -v sha256sum >/dev/null 2>&1; then
@@ -89,8 +90,12 @@ echo "Installing $NAMESPACE/$DEV_PACK_NAME@$VERSION → $DEST"
 
 mkdir -p "$DEST"
 
-# Copy package.json
-cp "$PACK_DIR/package.json" "$DEST/package.json"
+# nono resolves <namespace>/<name> only when the manifest `name` and a profile's
+# `install_as` both equal the package name, so both take the -dev suffix.
+jq --arg name "$PACK_NAME" --arg dev "$DEV_PACK_NAME" '
+    .name = $dev
+    | (.artifacts[] | select(.type == "profile" and .install_as == $name) | .install_as) = $dev
+' "$PACK_DIR/package.json" > "$DEST/package.json"
 
 # Build the artifacts JSON blob for the lockfile as we copy files
 ARTIFACTS_JSON="{"
@@ -123,7 +128,7 @@ while IFS= read -r artifact; do
     ARTIFACTS_JSON+=$(printf '"%s":{"sha256":"%s","type":"%s"}' "$dest_path" "$sha" "$type")
     FIRST=0
 
-done < <(jq -c '.artifacts[]' "$PACK_DIR/package.json")
+done < <(jq -c '.artifacts[]' "$DEST/package.json")
 
 ARTIFACTS_JSON+="}"
 
