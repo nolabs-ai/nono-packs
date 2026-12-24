@@ -26,21 +26,22 @@ The pack provides:
 
 - a Claude plugin manifest in `.claude-plugin/plugin.json`
 - hook registrations in `hooks/hooks.json`
-- a `PostToolUseFailure` hook that explains hard sandbox denials
-- a `PostToolUse` Bash hook that detects permission failures in shell output
+- a `PostToolUseFailure` hook that explains sandbox denials after `nono why` confirms them
 - a `nono-sandbox` skill that teaches the correct diagnostic flow
 
 ## Behavior
 
-When Claude is running inside a `nono` sandbox and a tool call fails due to blocked filesystem or network access, the installed hooks:
+When Claude is running inside a `nono` sandbox and a tool call fails with a permission error, the installed hook:
 
-- detect that the session is sandboxed via `NONO_CAP_FILE`
-- read the current capability set
-- inject sandbox-specific context back into Claude
-- instruct Claude to run `nono why` before advising the user
-- steer Claude toward the two valid remediations
-- recommend restarting with additional `--allow` access when needed
-- recommend creating a reusable `nono` profile for repeated access
+- detects that the session is sandboxed via `NONO_CAP_FILE`
+- runs `nono why --self` on the paths named in the error, and stays quiet unless one is denied
+- gives Claude the `nono why` output and the current capability set
+- recommends restarting with the flag `nono why` suggests, when there is one
+- recommends creating a reusable `nono` profile for repeated access
+- says the cause is unconfirmed when `nono why` itself fails
+
+Errors that name no path, such as a blocked network connection, get no notice. The
+`nono-sandbox` skill covers those. The hook needs `jq` and `nono` on `PATH`.
 
 The profile also sets `LC_MESSAGES=C` so denial diagnostics stay in English and
 can be matched reliably on localized systems. It does not filter inherited
@@ -74,7 +75,7 @@ The pack currently ships:
 - `skills/nono-sandbox/SKILL.md`
 - `hooks/hooks.json`
 - `bin/nono-hook.sh`
-- `bin/nono-hook-bash.sh`
+- `bin/nono-hook-bash.sh` (no-op, for sessions started before an upgrade)
 - `bin/ensure-dirs.sh`
 
 These artifacts are declared in [`package.json`](./package.json).

@@ -1,5 +1,5 @@
 {
-  "meta": { "name": "claude-code-autoresearch", "version": "1.0.0", "description": "Claude Code + GPU for autoresearch" },
+  "meta": { "name": "claude-autoresearch", "version": "1.0.0", "description": "Claude Code + GPU for autoresearch" },
   "extends": "nolabs-ai/claude",
   "allow_gpu": true,
   "filesystem": {

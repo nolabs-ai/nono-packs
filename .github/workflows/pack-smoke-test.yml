@@ -153,8 +153,9 @@ jobs:
           if [[ -n "$DEV_EXTENDS" ]]; then
             NONO_CONFIG="${NONO_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/nono}"
             NAME=$(jq -r '.name' "$PACK/package.json")
-            INSTALL_AS=$(jq -r '.artifacts[] | select(.type=="profile") | .install_as // (.path | sub(".json$";""))' "$PACK/package.json" | head -1)
-            INSTALLED_PROFILE="$NONO_CONFIG/packages/local/${NAME}-dev/profiles/${INSTALL_AS}.json"
+            INSTALLED="$NONO_CONFIG/packages/local/${NAME}-dev"
+            INSTALL_AS=$(jq -r '.artifacts[] | select(.type=="profile") | .install_as // (.path | sub(".json$";""))' "$INSTALLED/package.json" | head -1)
+            INSTALLED_PROFILE="$INSTALLED/profiles/${INSTALL_AS}.json"
             tmp=$(mktemp)
             jq --arg ext "$DEV_EXTENDS" '.extends = $ext' "$INSTALLED_PROFILE" > "$tmp"
             mv "$tmp" "$INSTALLED_PROFILE"
@@ -165,6 +166,10 @@ jobs:
           NONO_SKIP_SANDBOX: "1"
         run: |
           bash scripts/smoke-test-pack.sh "local/${{ matrix.pack }}-dev"
+
+      - name: Test the Claude hook
+        if: matrix.pack == 'claude'
+        run: bash scripts/test-claude-hook.sh
 
   smoke-test-result:
     name: Pack smoke test result
