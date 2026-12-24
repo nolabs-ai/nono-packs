@@ -7,7 +7,7 @@
   "platforms": ["linux"],
   "min_nono_version": "0.44.0",
   "artifacts": [
-    { "type": "profile", "path": "policy.json", "install_as": "claude-code-autoresearch" },
+    { "type": "profile", "path": "policy.json", "install_as": "claude-autoresearch" },
     { "type": "plugin", "path": ".claude-plugin/plugin.json" },
     { "type": "plugin", "path": "hooks/hooks.json" },
     { "type": "plugin", "path": "bin/nono-hook.sh" },

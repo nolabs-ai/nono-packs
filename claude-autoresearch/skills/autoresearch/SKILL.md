@@ -19,7 +19,7 @@ Or manually:
 
 ```bash
 ~/.local/bin/nono run \
-  --profile claude-code-autoresearch \
+  --profile nolabs-ai/claude-autoresearch \
   --allow-gpu \
   --allow-cwd \
   --workdir ~/autoresearch-nono \
@@ -48,7 +48,7 @@ GPU access requires two things:
 1. `--allow-gpu` CLI flag when launching nono
 2. `"allow_gpu": true` at the top level of the active profile (not inside the `security` section)
 
-The `claude-code-autoresearch` profile (installed by this pack) already includes `allow_gpu: true`.
+The `nolabs-ai/claude-autoresearch` profile (installed by this pack) already includes `allow_gpu: true`.
 
 ## When an operation is denied
 
