@@ -61,19 +61,22 @@ line_paths() {
     echo "$p"
 }
 
+# `//` starts a code comment.
+resolve() {
+    case "$1" in
+    "" | // | "// "*) ;;
+    \~/*) echo "$HOME/${1#\~/}" ;;
+    /*) echo "$1" ;;
+    *) echo "$CWD/$1" ;;
+    esac
+}
+
 CANDIDATES=$( {
     echo "$TOOL_PATH"
     while IFS= read -r line; do
         line_paths "$line"
     done <<< "$DENIAL_LINES"
-} | while IFS= read -r p; do
-    case "$p" in
-    "" | // | "// "*) ;; # `//` starts a code comment
-    \~/*) echo "$HOME/${p#\~/}" ;;
-    /*) echo "$p" ;;
-    *) echo "$CWD/$p" ;;
-    esac
-done | awk '!seen[$0]++' | head -n 8)
+} | while IFS= read -r p; do resolve "$p"; done | awk '!seen[$0]++' | head -n 8)
 
 # `test -w` would reflect the sandbox's own denial, so this reads the mode bits. A
 # path that doesn't exist yet is created in its nearest existing ancestor.
