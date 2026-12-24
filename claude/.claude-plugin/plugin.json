@@ -1,6 +1,6 @@
 {
   "name": "nono",
-  "version": "1.1.0",
+  "version": "1.0.0",
   "description": "Teaches Claude Code how to work inside a nono security sandbox. Provides sandbox-aware diagnostics on permission failures and instructions for capability management.",
   "author": {
     "name": "nolabs-ai",

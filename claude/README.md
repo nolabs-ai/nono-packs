@@ -39,7 +39,7 @@ When Claude is running inside a `nono` sandbox and a tool call reports a permiss
 - gives Claude the `nono why` output and the current capability set
 - recommends restarting with the flag `nono why` suggests, when there is one
 - recommends creating a reusable `nono` profile for repeated access
-- says the cause is unconfirmed when `nono why` fails or some paths were not checked
+- says the cause is unconfirmed when `nono why` itself fails
 
 Errors that name no path, such as a blocked network connection, get no notice. The
 `nono-sandbox` skill covers those. The hook needs `jq` and `nono` on `PATH`.

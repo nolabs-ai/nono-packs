@@ -4,8 +4,8 @@
     "nono@nolabs-ai": [
       {
         "scope": "user",
-        "installPath": "$HOME/.claude/plugins/cache/nolabs-ai/nono/1.1.0",
-        "version": "1.1.0",
+        "installPath": "$HOME/.claude/plugins/cache/nolabs-ai/nono/1.0.0",
+        "version": "1.0.0",
         "installedAt": "$NOW",
         "lastUpdated": "$NOW"
       }

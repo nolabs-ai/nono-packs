@@ -58,7 +58,7 @@ expect_output_contains() {
     shift 2
     local output
     output=$("$@" 2>&1)
-    if echo "$output" | grep -qF -- "$pattern"; then
+    if echo "$output" | grep -qF "$pattern"; then
         _pass "$label"
     else
         _fail "$label" "pattern '$pattern' not found in output"
