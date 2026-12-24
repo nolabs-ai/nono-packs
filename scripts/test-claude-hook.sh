@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Feed sample tool results to claude/bin/nono-hook.sh and check what it reports.
+# Feed sample tool errors to claude/bin/nono-hook.sh and check what it reports.
 #
 # `nono` is a stub in the format of `nono why` 0.84.0, because `nono why --self`
 # only answers inside a sandbox.
@@ -34,7 +34,7 @@ export PATH="$TMPDIR/bin:$PATH"
 
 hook() {
     jq -n --arg out "$1" --arg cwd "$TMPDIR/work" \
-        '{hook_event_name: "PostToolUse", tool_name: "Bash", cwd: $cwd, tool_response: {stdout: $out}}' |
+        '{hook_event_name: "PostToolUseFailure", tool_name: "Bash", cwd: $cwd, error: $out}' |
         "$SCRIPT_DIR/claude/bin/nono-hook.sh"
 }
 

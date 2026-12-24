@@ -2,15 +2,12 @@
 # nono-hook.sh - Claude Code plugin hook for nono sandbox diagnostics
 # Version: 2.0.0
 #
-# Fires on PostToolUseFailure for Read|Write|Edit|Bash and on PostToolUse for
-# Bash, since a Bash call that exits 0 can still hide a denial
-# (`ls denied | head`, `cmd || true`). Denial phrases also show up in output
-# that has nothing to do with the sandbox (git's "Permission denied
-# (publickey)", a file that quotes the phrase), so context is injected only for
-# paths that `nono why --self` reports as DENIED.
+# Fires on PostToolUseFailure for Read|Write|Edit|Bash. Denial phrases also show
+# up in failures that have nothing to do with the sandbox (git's "Permission
+# denied (publickey)"), so context is injected only for paths that
+# `nono why --self` reports as DENIED.
 #
-# 2.0.0: Confirm every candidate path with `nono why` before injecting context,
-# and handle PostToolUse here too, replacing nono-hook-bash.sh.
+# 2.0.0: Confirm every candidate path with `nono why` before injecting context.
 # 1.4.0: Gate on the failure's own output fields (error, tool_response
 # stdout/stderr, tool_result) instead of the whole hook payload, so a
 # tool_input command that merely mentions a denial phrase no longer
@@ -44,7 +41,7 @@ if [ -z "$DENIAL_LINES" ]; then
 fi
 
 # A tab would collapse empty fields in `read`; the unit separator doesn't.
-IFS=$'\x1f' read -r EVENT TOOL TOOL_PATH CWD < <(echo "$INPUT" | jq -r '[.hook_event_name // "PostToolUseFailure", .tool_name // "", .tool_input.file_path // "", .cwd // ""] | join("\u001f")' 2>/dev/null)
+IFS=$'\x1f' read -r TOOL TOOL_PATH CWD < <(echo "$INPUT" | jq -r '[.tool_name // "", .tool_input.file_path // "", .cwd // ""] | join("\u001f")' 2>/dev/null)
 
 # Tried in order, first match wins, so a path with spaces isn't also split into
 # fragments: a path right before or (zsh) after the denial phrase, quoted paths,
@@ -147,9 +144,9 @@ else
     exit 0
 fi
 
-jq -n --arg event "$EVENT" --arg ctx "$CONTEXT" '{
+jq -n --arg ctx "$CONTEXT" '{
   "hookSpecificOutput": {
-    "hookEventName": $event,
+    "hookEventName": "PostToolUseFailure",
     "additionalContext": $ctx
   }
 }'
