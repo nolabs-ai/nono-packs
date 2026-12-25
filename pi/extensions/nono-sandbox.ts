@@ -28,6 +28,9 @@ Then present exactly two remediation options:
 Do not edit ~/.config/nono/profiles or registry-managed files under ~/.config/nono/packages from inside the sandbox.
 `.trim();
 
+const NONO_SECTION = "nono-sandbox";
+const NONO_SECTION_TEXT = `<nono-sandbox>\n${SYSTEM_CONTEXT}\n</nono-sandbox>`;
+
 const DENIAL_GUIDANCE = `
 
 [nono sandbox diagnostic]
@@ -67,11 +70,17 @@ export default function (pi: ExtensionAPI) {
 		}
 	});
 
-	pi.on("before_agent_start", async (event) => {
+	pi.on("context_with_system", async (event) => {
 		if (!insideNono()) return undefined;
-		return {
-			systemPrompt: `${event.systemPrompt}\n\n${SYSTEM_CONTEXT}`,
-		};
+
+		const head = event.messages[0];
+		if (!head || head.role !== "system") return undefined;
+
+		const sections = head.sections ?? {};
+		if (sections[NONO_SECTION]) return undefined;
+
+		head.sections = { ...sections, [NONO_SECTION]: NONO_SECTION_TEXT };
+		return { messages: event.messages };
 	});
 
 	pi.on("tool_result", async (event, ctx) => {
