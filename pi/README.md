@@ -7,6 +7,8 @@
 
 ## Install
 
+Requires Pi Coding Agent 0.87.0 or newer.
+
 Pull the package first, then create a custom profile before running. This avoids the interactive grants prompt that appears when nono encounters paths the base profile doesn't cover:
 
 **Step 1 — pull the package:**
