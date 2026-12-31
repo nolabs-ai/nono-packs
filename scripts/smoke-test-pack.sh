@@ -47,11 +47,36 @@ expect_success "profile validate $PACK" \
 expect_success "profile show $PACK" \
     "$NONO_BIN" profile show "$PACK"
 
-expect_output_contains "profile show $PACK lists filesystem" "Filesystem:" \
-    "$NONO_BIN" profile show "$PACK"
-
 expect_success "profile diff $PACK default" \
     "$NONO_BIN" profile diff "$PACK" default
+
+# Claude Desktop uses the standalone proxy. Verify the installed domain
+# policy without launching the GUI or contacting an upstream.
+if [[ "${name%-dev}" == "claude-desktop" ]]; then
+    expect_output_contains "profile show $PACK lists network rules" "Network:" \
+        "$NONO_BIN" profile show "$PACK"
+
+    check_host() {
+        local host="$1" status="$2" reason="$3"
+        shift 3
+        "$NONO_BIN" why --profile "$PACK" --host "$host" --json "$@" |
+            jq -e --arg status "$status" --arg reason "$reason" \
+                '.status == $status and .reason == $reason'
+    }
+
+    for host in claude.ai api.anthropic.com assets.claude.ai assets-proxy.anthropic.com; do
+        expect_success "proxy allows $host" check_host "$host" allowed proxy_allowed
+    done
+    for host in s-cdn.anthropic.com hexagon-cdn.com b-0.hexagon-cdn.com hexagon-analytics.com www.hexagon-analytics.com; do
+        expect_success "explicit deny wins for $host" check_host "$host" denied domain_deny --allow-domain "$host"
+    done
+    expect_success "unlisted host denied" check_host example.invalid denied proxy_filtered
+    print_summary
+    exit 0
+fi
+
+expect_output_contains "profile show $PACK lists filesystem" "Filesystem:" \
+    "$NONO_BIN" profile show "$PACK"
 
 echo "dry-run execution"
 

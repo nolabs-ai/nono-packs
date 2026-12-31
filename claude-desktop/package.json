@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "name": "claude-desktop",
+  "version": "0.1.0",
+  "description": "Standalone network filtering proxy for Claude Desktop on macOS. Allows chat and sign-in hosts and blocks the Sift beacon host.",
+  "license": "Apache-2.0",
+  "platforms": [
+    "macos"
+  ],
+  "min_nono_version": "0.84.0",
+  "artifacts": [
+    {
+      "type": "profile",
+      "path": "policy.json",
+      "install_as": "claude-desktop"
+    },
+    {
+      "type": "plugin",
+      "path": "README.md"
+    }
+  ],
+  "wiring": []
+}
