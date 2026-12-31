@@ -7,6 +7,7 @@ on:
       - "antigravity/**"
       - "claude/**"
       - "claude-autoresearch/**"
+      - "claude-desktop/**"
       - "codex/**"
       - "copilot-cli/**"
       - "deepseek/**"
@@ -26,6 +27,7 @@ on:
       - "antigravity/**"
       - "claude/**"
       - "claude-autoresearch/**"
+      - "claude-desktop/**"
       - "codex/**"
       - "copilot-cli/**"
       - "deepseek/**"
@@ -153,8 +155,9 @@ jobs:
           if [[ -n "$DEV_EXTENDS" ]]; then
             NONO_CONFIG="${NONO_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/nono}"
             NAME=$(jq -r '.name' "$PACK/package.json")
-            INSTALL_AS=$(jq -r '.artifacts[] | select(.type=="profile") | .install_as // (.path | sub(".json$";""))' "$PACK/package.json" | head -1)
-            INSTALLED_PROFILE="$NONO_CONFIG/packages/local/${NAME}-dev/profiles/${INSTALL_AS}.json"
+            INSTALLED_PACK="$NONO_CONFIG/packages/local/${NAME}-dev"
+            INSTALL_AS=$(jq -r '.artifacts[] | select(.type=="profile") | .install_as // (.path | sub(".json$";""))' "$INSTALLED_PACK/package.json" | head -1)
+            INSTALLED_PROFILE="$INSTALLED_PACK/profiles/${INSTALL_AS}.json"
             tmp=$(mktemp)
             jq --arg ext "$DEV_EXTENDS" '.extends = $ext' "$INSTALLED_PROFILE" > "$tmp"
             mv "$tmp" "$INSTALLED_PROFILE"

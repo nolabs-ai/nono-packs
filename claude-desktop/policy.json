@@ -1,0 +1,29 @@
+{
+  "extends": "default",
+  "meta": {
+    "name": "claude-desktop",
+    "version": "1.0.0",
+    "description": "Claude Desktop standalone proxy for macOS",
+    "author": "nolabs-ai"
+  },
+  "network": {
+    "allow_domain": [
+      "claude.ai",
+      "assets.claude.ai",
+      "assets-proxy.anthropic.com",
+      "api.anthropic.com",
+      "platform.claude.com",
+      "sso.claude.com",
+      "challenges.cloudflare.com",
+      "hcaptcha.com",
+      "*.hcaptcha.com"
+    ],
+    "deny_domain": [
+      "s-cdn.anthropic.com",
+      "hexagon-cdn.com",
+      "*.hexagon-cdn.com",
+      "hexagon-analytics.com",
+      "*.hexagon-analytics.com"
+    ]
+  }
+}

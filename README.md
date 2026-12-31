@@ -24,6 +24,8 @@ nono pull nolabs-ai/claude
 nono run --profile nolabs-ai/claude -- claude
 ```
 
+[Claude Desktop](./claude-desktop/README.md) uses a standalone HTTP proxy on macOS. It filters only traffic sent to the proxy.
+
 Choose another agent from the catalog below for its setup and launch instructions.
 In particular, [Codex](./codex/README.md) needs `--no-daemon` alongside its sandbox and approval flags, and [OpenCode v2](./opencode/README.md) uses `--standalone` to keep tool execution inside the nono sandbox.
 
@@ -36,6 +38,7 @@ Packs configure an existing agent installation. Each pack's `package.json` decla
 | [`antigravity`](./antigravity/README.md) | Antigravity CLI (`agy`) | Profile, plugin, diagnostic hook, and skill |
 | [`claude`](./claude/README.md) | Claude Code | Profile, plugin, diagnostic hooks, and skill |
 | [`claude-autoresearch`](./claude-autoresearch/README.md) | Claude Code + autoresearch | GPU-enabled profile and plugin for autonomous ML workloads |
+| [`claude-desktop`](./claude-desktop/README.md) | Claude Desktop | Standalone proxy for traffic routed through it |
 | [`codex`](./codex/README.md) | OpenAI Codex CLI | Profile, plugin, and sandbox guidance |
 | [`copilot-cli`](./copilot-cli/README.md) | GitHub Copilot CLI | Authentication-specific profiles, plugin, hooks, and skill |
 | [`deepseek`](./deepseek/README.md) | DeepSeek Harness (`dsh`) | Profile and skill |
@@ -51,7 +54,7 @@ Packs configure an existing agent installation. Each pack's `package.json` decla
 | [`opencode-v1`](./opencode-v1/README.md) | OpenCode v1 | Profile, plugin, and skill for v1 installations |
 | [`pi`](./pi/README.md) | Pi Coding Agent | Profile, extension, and skill |
 
-All packs declare macOS and Linux support except **`copilot-cli` (macOS only)** and **`claude-autoresearch` (Linux only)**. See each pack's README for authentication, runtime requirements, and profile details.
+All packs declare macOS and Linux support except **`claude-desktop` and `copilot-cli` (macOS only)** and **`claude-autoresearch` (Linux only)**. See each pack's README for authentication, runtime requirements, and profile details.
 
 ## What a pack adds
 
